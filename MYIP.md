@@ -15,9 +15,12 @@
 ## 1. 系統整體架構 (System Architecture Overview)
 
 本專案移除 Xilinx 官方的 AXI GPIO IP（axi_gpio_0 與 axi_gpio_1），改採以 Verilog 完全自訂之 myip_v1_0 Custom IP，並與 Zynq-7020 PS（Processing System）進行 AXI4-Lite 匯流排連接與硬體中斷對接。在本架構中，軟硬體分工如下：
+```text
 PL 端（Verilog RTL）：透過除頻計時器（100 MHz $\rightarrow$ 10 Hz）持續驅動 8 顆 LED 跑馬燈；並以兩級同步器偵測最後一顆開關 sws_8bits[7] 的狀態變化，當 SW7 撥動時拉高硬體中斷線 irq_out。
-
+```
+```text
 PS 端（SDK C 語言 ISR）：當 ARM CPU 收到 IRQ_F2P[0]（GIC SPI ID #61）中斷時進入 Custom_IP_ISR，讀取 SW7 狀態並寫入 slv_reg0[0]（Offset 0x00）切換跑馬燈正反向，最後寫入 slv_reg2（Offset 0x08）清除硬體中斷。
+```
 
 ```text
 【Zynq-7020 PS 端 (ARM CPU)】
