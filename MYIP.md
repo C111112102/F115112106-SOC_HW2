@@ -436,4 +436,4 @@ int main(void)
 
 # 實驗結果影片
 
-[Practical Video](https://www.youtube.com/watch?v=DFJ1LbRWHDc)
+[Practical Video](https://github.com/C111112102/F115112106-SOC_HW2/blob/main/Vedio/Practical%20Video%20MYIP.mp4)
